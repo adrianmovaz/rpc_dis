@@ -1,0 +1,66 @@
+syntax = "proto3";
+package distribution.v1;
+
+// - Download: full copy, waits in a queue, sends chunks at full speed.
+// - Play:     live viewing, admission by bandwidth, chunks paced to the bitrate.
+service Distribution {
+  rpc ListFiles   (ListFilesRequest) returns (ListFilesResponse);
+  rpc GetManifest (ManifestRequest)  returns (Manifest);
+  rpc Download    (DownloadRequest)  returns (stream DownloadEvent);
+  rpc Play        (PlayRequest)      returns (stream Chunk);
+}
+
+message ListFilesRequest {}
+
+message ListFilesResponse {
+  repeated FileInfo files = 1;
+}
+
+message FileInfo {
+  string file_id     = 1;  // e.g. "movie-720p", "movie-original"
+  uint64 total_size  = 2;  // bytes
+  uint32 bitrate_bps = 3;  // 0 = not available for streaming
+  string description = 4;
+}
+
+message ManifestRequest {
+  string file_id = 1;
+}
+
+message Manifest {
+  string file_id        = 1;
+  uint64 total_size     = 2;
+  uint32 chunk_size     = 3;  // 1 MiB
+  repeated bytes hashes = 4;  // SHA-256 (32 raw bytes) of each chunk, in order
+  bytes  file_hash      = 5;  // SHA-256 of the whole file
+  uint32 bitrate_bps    = 6; //No entiendo
+}
+
+message DownloadRequest {
+  string file_id     = 1;
+  string student_id  = 2;  // UUID stored on the client (logs only)
+  uint64 from_offset = 3;  // multiple of chunk_size; 0 = from the start
+}
+
+message DownloadEvent {
+  oneof event {
+    Queued queued = 1;
+    Chunk  chunk  = 2;
+  }
+}
+
+message Queued {
+  uint32 position = 1;  // 1 = next in line
+  uint32 waiting  = 2;  // total clients waiting
+}
+
+message PlayRequest {
+  string file_id     = 1;
+  string student_id  = 2;
+  uint64 from_offset = 3;
+}
+
+message Chunk {
+  uint64 offset = 1;
+  bytes  data   = 2;
+}
