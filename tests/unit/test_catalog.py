@@ -1,4 +1,5 @@
 from server.catalog import Catalog
+import os
 from tools.generate_manifest import build_manifest, write_json_atomic
 
 
@@ -34,5 +35,15 @@ def test_skips_file_whose_size_changed(tmp_path):
     source.write_bytes(b"different size")
     catalog = Catalog.load(tmp_path)
 
+    assert catalog.get("f") is None
+    catalog.close()
+
+
+def test_skips_same_sized_file_modified_after_manifest(tmp_path):
+    source = make_media(tmp_path)
+    original = source.stat()
+    source.write_bytes(b"x" * original.st_size)
+    os.utime(source, ns=(original.st_atime_ns, original.st_mtime_ns + 1_000_000_000))
+    catalog = Catalog.load(tmp_path)
     assert catalog.get("f") is None
     catalog.close()

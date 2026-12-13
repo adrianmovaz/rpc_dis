@@ -62,13 +62,15 @@ def load_entry(manifest_path: Path) -> CatalogEntry:
             f"{media_path.name} is {stat.st_size} bytes but the manifest says "
             f"{data['total_size']}; regenerate the manifest")
     if stat.st_mtime_ns != data["mtime_ns"]:
-        log.warning("%s was modified after its manifest was generated; "
-                    "if its content changed, regenerate the manifest", media_path.name)
+        raise CatalogError(f"{media_path.name} changed; regenerate its manifest")
 
     chunk_size = data["chunk_size"]
     if chunk_size <= 0:
         raise CatalogError("chunk_size must be positive")
     chunk_hashes = [bytes.fromhex(h) for h in data["chunk_hashes"]]
+    file_hash = bytes.fromhex(data["file_hash"])
+    if len(file_hash) != 32 or any(len(h) != 32 for h in chunk_hashes):
+        raise CatalogError("invalid SHA-256 hash")
     expected_chunks = math.ceil(data["total_size"] / chunk_size)
     if len(chunk_hashes) != expected_chunks:
         raise CatalogError(f"expected {expected_chunks} chunk hashes, found {len(chunk_hashes)}")
@@ -87,7 +89,7 @@ def load_entry(manifest_path: Path) -> CatalogEntry:
         chunk_size=chunk_size,
         bitrate_bps=data.get("bitrate_bps", 0),
         description=data.get("description", ""),
-        file_hash=bytes.fromhex(data["file_hash"]),
+        file_hash=file_hash,
         chunk_hashes=chunk_hashes,
         _file=f,
         _mm=mm,

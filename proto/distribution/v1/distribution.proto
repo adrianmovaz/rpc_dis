@@ -1,8 +1,8 @@
 syntax = "proto3";
 package distribution.v1;
 
-// - Download: full copy, waits in a queue, sends chunks at full speed.
-// - Play:     live viewing, admission by bandwidth, chunks paced to the bitrate.
+// - Download: full copy, FIFO admission, shared payload budget.
+// - Play: progressive viewing, admission by bandwidth, paced chunks.
 service Distribution {
   rpc ListFiles   (ListFilesRequest) returns (ListFilesResponse);
   rpc GetManifest (ManifestRequest)  returns (Manifest);
@@ -33,7 +33,7 @@ message Manifest {
   uint32 chunk_size     = 3;  // 1 MiB
   repeated bytes hashes = 4;  // SHA-256 (32 raw bytes) of each chunk, in order
   bytes  file_hash      = 5;  // SHA-256 of the whole file
-  uint32 bitrate_bps    = 6; //No entiendo
+  uint32 bitrate_bps    = 6; // nominal content bits/s; 0 disables playback
 }
 
 message DownloadRequest {

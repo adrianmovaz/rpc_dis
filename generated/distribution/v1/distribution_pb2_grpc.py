@@ -26,8 +26,8 @@ if _version_not_supported:
 
 
 class DistributionStub:
-    """- Download: full copy, waits in a queue, sends chunks at full speed.
-    - Play:     live viewing, admission by bandwidth, chunks paced to the bitrate.
+    """- Download: full copy, FIFO admission, shared payload budget.
+    - Play: progressive viewing, admission by bandwidth, paced chunks.
     """
 
     def __init__(self, channel):
@@ -59,8 +59,8 @@ class DistributionStub:
 
 
 class DistributionServicer:
-    """- Download: full copy, waits in a queue, sends chunks at full speed.
-    - Play:     live viewing, admission by bandwidth, chunks paced to the bitrate.
+    """- Download: full copy, FIFO admission, shared payload budget.
+    - Play: progressive viewing, admission by bandwidth, paced chunks.
     """
 
     def ListFiles(self, request, context):
@@ -119,8 +119,8 @@ def add_DistributionServicer_to_server(servicer, server):
 
  # This class is part of an EXPERIMENTAL API.
 class Distribution:
-    """- Download: full copy, waits in a queue, sends chunks at full speed.
-    - Play:     live viewing, admission by bandwidth, chunks paced to the bitrate.
+    """- Download: full copy, FIFO admission, shared payload budget.
+    - Play: progressive viewing, admission by bandwidth, paced chunks.
     """
 
     @staticmethod

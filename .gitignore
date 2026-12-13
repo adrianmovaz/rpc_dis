@@ -182,3 +182,4 @@ cython_debug/
 
 generates/
 tests/data
+*.tmp
