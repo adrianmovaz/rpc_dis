@@ -1,0 +1,4 @@
+grpcio>=1.60
+grpcio-tools>=1.60
+pytest>=8.0
+pytest-asyncio>=0.23
