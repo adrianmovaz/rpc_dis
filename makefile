@@ -2,7 +2,9 @@ PYTHON   ?= python3
 PROTO    := proto/distribution/v1/distribution.proto
 TESTDATA := tests/data/test_64m.bin
 
-.PHONY: install proto check testdata test clean
+export PYTHONPATH := generated:.
+
+.PHONY: install proto check testdata test clean serve serve-test
 
 install:
 	$(PYTHON) -m pip install -r requirements.txt
@@ -26,6 +28,12 @@ testdata:
 
 test: proto
 	$(PYTHON) -m pytest -q
+
+serve: proto
+	$(PYTHON) -m server.main --media-dir media
+
+serve-test: proto
+	$(PYTHON) -m server.main --media-dir tests/data
 
 clean:
 	rm -rf generated tests/data .pytest_cache

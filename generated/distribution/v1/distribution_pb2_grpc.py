@@ -26,8 +26,7 @@ if _version_not_supported:
 
 
 class DistributionStub:
-    """Movie distribution service.
-    - Download: full copy, waits in a queue, sends chunks at full speed.
+    """- Download: full copy, waits in a queue, sends chunks at full speed.
     - Play:     live viewing, admission by bandwidth, chunks paced to the bitrate.
     """
 
@@ -60,8 +59,7 @@ class DistributionStub:
 
 
 class DistributionServicer:
-    """Movie distribution service.
-    - Download: full copy, waits in a queue, sends chunks at full speed.
+    """- Download: full copy, waits in a queue, sends chunks at full speed.
     - Play:     live viewing, admission by bandwidth, chunks paced to the bitrate.
     """
 
@@ -121,8 +119,7 @@ def add_DistributionServicer_to_server(servicer, server):
 
  # This class is part of an EXPERIMENTAL API.
 class Distribution:
-    """Movie distribution service.
-    - Download: full copy, waits in a queue, sends chunks at full speed.
+    """- Download: full copy, waits in a queue, sends chunks at full speed.
     - Play:     live viewing, admission by bandwidth, chunks paced to the bitrate.
     """
 
