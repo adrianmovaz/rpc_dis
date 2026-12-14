@@ -188,3 +188,9 @@ tests/data
 /movies/
 /media/
 .DS_Store
+
+# Local agent files (already tracked files remain versioned)
+AGENTS.md
+plan.md
+.junie
+.codex/
