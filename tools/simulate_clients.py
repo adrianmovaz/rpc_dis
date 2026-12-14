@@ -1,4 +1,3 @@
-"""CLI load probe. Run with PYTHONPATH=generated:. python tools/simulate_clients.py."""
 from __future__ import annotations
 
 import argparse
@@ -56,7 +55,7 @@ async def simulate(server: str, file_id: str, clients: int, *, mode: str = "down
                                     stalls += 1
                                 playback_end = max(now, playback_end) + len(data) * 8 / manifest.bitrate_bps
                                 received += len(data)
-                                # Model a consumer with a bounded buffer (~2 blocks).
+                                # Simula un búfer de unos dos bloques; no decodifica video.
                                 await asyncio.sleep(max(0, playback_end - time.monotonic()
                                                         - 2 * manifest.chunk_size * 8 / manifest.bitrate_bps))
                         finally:

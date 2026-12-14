@@ -1,9 +1,4 @@
 #!/usr/bin/env bash
-# Prepare the two versions of the movie and their manifests:
-#   <out>/movie_720p.mp4     -> streaming: 720p, capped bitrate, faststart
-#   <out>/movie_original.mp4 -> download: original quality, faststart, no re-encode
-#
-# Usage: tools/prepare_video.sh <input_video> [output_dir]
 set -euo pipefail
 
 if [[ $# -lt 1 ]]; then
@@ -19,7 +14,7 @@ SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 VIDEO_MAXRATE="1200k"
 VIDEO_BUFSIZE="2400k"
 AUDIO_BITRATE="96k"
-STREAM_CAP_BPS=1300000   # nominal video + audio budget; pacing adds margin
+STREAM_CAP_BPS=1300000   # Bitrate nominal de video y audio; el servidor añade margen.
 
 for tool in ffmpeg ffprobe; do
   command -v "$tool" >/dev/null || { echo "error: $tool not found" >&2; exit 1; }

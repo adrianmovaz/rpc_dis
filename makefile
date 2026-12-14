@@ -16,7 +16,7 @@ TIMEOUT ?= 21600
 REPORT ?= /tmp/rpc-load.json
 TEST_ARGS ?=
 
-# Pass paths and options through the environment so spaces remain intact.
+# Pasa las rutas por el entorno para conservar los espacios.
 export SERVER HOST PORT MEDIA CAPACITY MAX_DOWNLOADS MAX_STREAMS
 export FILE DEST SAVE VIDEO CLIENTS MODE PLAY_FILE TIMEOUT REPORT
 export PYTHONPATH := generated:.

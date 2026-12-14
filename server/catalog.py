@@ -1,4 +1,3 @@
-"""Catalog: the files the server can distribute, loaded from their manifests."""
 from __future__ import annotations
 
 import json
@@ -16,7 +15,7 @@ SUPPORTED_MANIFEST_VERSION = 1
 
 
 class CatalogError(Exception):
-    """A manifest or its media file is invalid."""
+    """El manifiesto o su archivo no es válido."""
 
 
 @dataclass
@@ -33,8 +32,7 @@ class CatalogEntry:
     _mm: Optional[mmap.mmap] = field(default=None, repr=False)
 
     def read(self, offset: int, size: int) -> bytes:
-        """Return up to `size` bytes starting at `offset` (fewer at the end of the file)."""
-        if self._mm is None:  # empty file: there is nothing to read
+        if self._mm is None:
             return b""
         return self._mm[offset:offset + size]
 
@@ -46,7 +44,6 @@ class CatalogEntry:
 
 
 def load_entry(manifest_path: Path) -> CatalogEntry:
-    """Load one manifest, validate it against its media file and map the file in memory."""
     data = json.loads(manifest_path.read_text())
 
     if data.get("manifest_version") != SUPPORTED_MANIFEST_VERSION:
@@ -102,7 +99,7 @@ class Catalog:
 
     @classmethod
     def load(cls, media_dir: Path) -> "Catalog":
-        """Load every *.manifest.json in media_dir. Invalid ones are logged and skipped."""
+        """Carga los manifiestos válidos y registra los que se descartan."""
         entries: dict[str, CatalogEntry] = {}
         for manifest_path in sorted(media_dir.glob(f"*{MANIFEST_SUFFIX}")):
             try:

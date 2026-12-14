@@ -1,4 +1,3 @@
-"""FIFO admission with explicit, idempotent release; no gRPC dependency."""
 from __future__ import annotations
 
 import asyncio

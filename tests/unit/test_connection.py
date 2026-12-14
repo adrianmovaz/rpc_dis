@@ -3,7 +3,7 @@ import pytest
 
 from client.connection import Backoff, RetriesExhausted, RetryPolicy, is_retryable
 
-NO_JITTER = lambda: 0.5  # 2 * 0.5 - 1 = 0 -> exactly the base delay  # noqa: E731
+NO_JITTER = lambda: 0.5  # noqa: E731
 
 
 def test_delays_grow_and_cap():

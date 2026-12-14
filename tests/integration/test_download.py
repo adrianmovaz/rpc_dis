@@ -13,8 +13,8 @@ from tools.generate_manifest import build_manifest, write_json_atomic
 
 pytestmark = pytest.mark.asyncio
 
-CHUNK = 64 * 1024              # small chunks keep the tests fast
-SIZE = 5 * CHUNK + 1234        # the last chunk is partial
+CHUNK = 64 * 1024
+SIZE = 5 * CHUNK + 1234  # El último bloque es parcial.
 
 
 @pytest.fixture
@@ -32,7 +32,7 @@ async def start_server(media_dir, servicer_cls=DistributionServicer):
     catalog = Catalog.load(media_dir)
     server = grpc.aio.server()
     pb_grpc.add_DistributionServicer_to_server(servicer_cls(catalog), server)
-    port = server.add_insecure_port("127.0.0.1:0")  # port 0 = any free port
+    port = server.add_insecure_port("127.0.0.1:0")
     await server.start()
     return server, catalog, f"127.0.0.1:{port}"
 
@@ -85,7 +85,7 @@ async def test_download_from_offset_starts_there(stub):
 
 
 class CorruptingServicer(DistributionServicer):
-    """Test double: flips one byte of the third chunk."""
+    """Altera un byte del tercer bloque para simular corrupción."""
 
     async def Download(self, request, context):
         async for event in super().Download(request, context):

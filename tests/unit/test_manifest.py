@@ -12,7 +12,7 @@ def write(path: Path, data: bytes) -> Path:
 
 
 def test_size_is_exact_multiple_of_chunk(tmp_path):
-    data = bytes(range(256)) * 16  # 4096 bytes
+    data = bytes(range(256)) * 16
     m = build_manifest(write(tmp_path / "f.bin", data), "f", chunk_size=1024)
 
     assert m["total_size"] == 4096

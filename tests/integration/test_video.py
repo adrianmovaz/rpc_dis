@@ -1,4 +1,4 @@
-"""Optional real media test: requires ffmpeg, ffprobe and mpv on PATH."""
+"""Prueba opcional con video real; requiere ffmpeg, ffprobe y mpv."""
 import asyncio
 import shutil
 
@@ -35,7 +35,7 @@ async def test_prepared_mp4_decodes_in_mpv_before_transfer_finishes(tmp_path):
                   env={**os.environ, "PYTHON": sys.executable})
     marker = tmp_path / "decoded.txt"
     script = tmp_path / "observe.lua"
-    # A positive time-pos comes from mpv's playback clock, not merely reception.
+    # Un time-pos positivo confirma que mpv empezó a reproducir.
     script.write_text('mp.observe_property("time-pos", "number", function(_, value)\n'
         ' if value and value > 0 then\n'
         f'  local f = io.open([[{marker}]], "w")\n'

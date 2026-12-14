@@ -1,9 +1,4 @@
 #!/usr/bin/env python3
-"""Generate the manifest (per-chunk SHA-256 hashes) for a media file.
-
-Usage:
-    python tools/generate_manifest.py media/movie_720p.mp4 --file-id movie-720p --bitrate 1300000
-"""
 from __future__ import annotations
 
 import argparse
@@ -20,7 +15,7 @@ from typing import Callable, Optional
 DEFAULT_CHUNK_SIZE = 1024 * 1024  # 1 MiB
 MANIFEST_VERSION = 1
 
-ProgressCallback = Callable[[int, int], None]  # (chunks_done, chunks_total)
+ProgressCallback = Callable[[int, int], None]  # Bloques procesados y bloques totales.
 
 
 def build_manifest(
@@ -31,7 +26,6 @@ def build_manifest(
     description: str = "",
     on_progress: Optional[ProgressCallback] = None,
 ) -> dict:
-    """Read the file once and compute the hash of every chunk and of the whole file."""
     if chunk_size <= 0:
         raise ValueError("chunk_size must be positive")
 
@@ -53,7 +47,7 @@ def build_manifest(
         "file_name": path.name,
         "description": description,
         "total_size": stat.st_size,
-        "mtime_ns": stat.st_mtime_ns,   # lets the server detect a stale manifest
+        "mtime_ns": stat.st_mtime_ns,  # Permite detectar cambios en el archivo servido.
         "chunk_size": chunk_size,
         "bitrate_bps": bitrate_bps,
         "file_hash": file_hash.hexdigest(),
@@ -62,7 +56,7 @@ def build_manifest(
 
 
 def probe_bitrate(path: Path) -> Optional[int]:
-    """Average bitrate in bits/s using ffprobe, or None if it cannot be determined."""
+    """Obtiene el bitrate promedio con ffprobe o devuelve None si no puede medirlo."""
     if shutil.which("ffprobe") is None:
         return None
     result = subprocess.run(
@@ -80,7 +74,7 @@ def probe_bitrate(path: Path) -> Optional[int]:
 
 
 def write_json_atomic(path: Path, data: dict) -> None:
-    """Write to a temp file and rename it, so a crash never leaves a half-written manifest."""
+    """Reemplaza el manifiesto desde un temporal para evitar archivos a medio escribir."""
     tmp = path.with_name(path.name + ".tmp")
     tmp.write_text(json.dumps(data, indent=2))
     os.replace(tmp, path)

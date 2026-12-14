@@ -1,4 +1,3 @@
-"""Download a file chunk by chunk, verifying every chunk and resuming after failures."""
 from __future__ import annotations
 
 import asyncio
@@ -21,12 +20,12 @@ from client.storage import destination_lock, run_io
 
 MANIFEST_TIMEOUT_S = 10
 HASH_READ_SIZE = 8 * 1024 * 1024
-SYNC_EVERY_CHUNKS = 16       # every 16 MiB: data to disk, then save progress
-MAX_CORRUPT_RETRIES = 3      # same chunk corrupted 3 times in a row -> give up
+SYNC_EVERY_CHUNKS = 16  # Sincroniza los datos antes del progreso, cada 16 bloques.
+MAX_CORRUPT_RETRIES = 3
 
 
 class DownloadError(Exception):
-    """The download could not be completed correctly."""
+    """No se pudo completar la descarga."""
 
 
 class CorruptChunkError(DownloadError):
@@ -36,7 +35,7 @@ class CorruptChunkError(DownloadError):
 
 
 class ProtocolError(DownloadError):
-    """The server sent something that does not match the contract."""
+    """La respuesta del servidor no cumple el contrato."""
 
 
 @dataclass
@@ -44,8 +43,8 @@ class Progress:
     done_bytes: int
     total_bytes: int
     elapsed_s: float
-    start_offset: int = 0      # where this run started (resume point)
-    queue_position: int = 0    # > 0 while waiting in line (phase 3)
+    start_offset: int = 0
+    queue_position: int = 0  # Cero si no está esperando en la cola.
 
 
 @dataclass
@@ -60,7 +59,7 @@ class DownloadResult:
     file_id: str
     path: Path
     total_bytes: int
-    downloaded_bytes: int      # bytes received in this run (less than total if resumed)
+    downloaded_bytes: int  # Bytes recibidos en esta ejecución, sin contar el avance previo.
     elapsed_s: float
     attempts: int
 
@@ -71,10 +70,9 @@ RetryCallback = Callable[[RetryInfo], None]
 
 @dataclass
 class _State:
-    """What survives from one attempt to the next."""
     started: float
-    offset: int = 0                       # verified bytes on disk
-    session_start: Optional[int] = None   # offset where this run began
+    offset: int = 0  # Bytes verificados y escritos en disco.
+    session_start: Optional[int] = None
     attempts: int = 0
 
 
@@ -114,7 +112,7 @@ async def _download(stub, file_id, dest, student_id, on_progress, on_retry, poli
             if not is_retryable(e):
                 raise
             if state.offset > offset_before:
-                backoff.reset()  # it was making progress: start the waits over
+                backoff.reset()  # Reinicia la espera al recuperar el avance.
             try:
                 delay = backoff.next_delay()
             except RetriesExhausted:
@@ -152,7 +150,7 @@ async def _attempt(stub, file_id, dest, student_id, state, on_progress) -> Downl
                 await _receive_chunks(stub, manifest, student_id, f, state, store,
                                       identity, on_progress)
         finally:
-            # Golden rule: data to disk first, then the progress that describes it.
+            # Guarda los datos en disco antes de registrar su progreso.
             await run_io(_sync, f)
             await run_io(store.save, identity, state.offset)
 
@@ -216,12 +214,10 @@ async def _receive_chunks(stub, manifest, student_id, f, state, store, identity,
 
 
 def _resume_offset(dest: Path, manifest, identity: FileIdentity, store: ProgressStore) -> int:
-    """Where to continue: saved progress if valid, otherwise scan the existing file."""
     if not dest.exists() or dest.stat().st_size != manifest.total_size:
         store.delete()
         return 0
-    # A sidecar describes a previous write; the destination may have been edited
-    # since then. Reverify the prefix before trusting it, even with valid progress.
+    # Verifica de nuevo el archivo local: pudo cambiar desde el último guardado.
     saved = store.load(identity)
     hashes = list(manifest.hashes)
     if saved is not None:

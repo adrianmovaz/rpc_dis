@@ -1,8 +1,4 @@
-"""Measure local, verified playback startup with real mpv and null outputs.
-
-Run with PYTHONPATH=generated:. and the existing virtual environment.
-This checks mpv's playback clock, not visible output or the physical LAN.
-"""
+"""Mide el arranque local de mpv sin mostrar imagen ni emitir sonido."""
 from __future__ import annotations
 
 import argparse

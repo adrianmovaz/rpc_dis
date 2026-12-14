@@ -21,12 +21,12 @@ FAST = RetryPolicy(initial_delay_s=0.01, max_delay_s=0.05)
 
 
 class ScriptedServicer(DistributionServicer):
-    """Test double that drops connections, corrupts chunks or fails on demand."""
+    """Simula cortes, bloques corruptos y errores del servidor."""
 
     def __init__(self, catalog, drop_after_chunks=0, drops=0,
                  corrupt_chunk=0, corruptions=0, manifest_failures=0):
         super().__init__(catalog)
-        self.download_offsets = []   # from_offset of every Download call
+        self.download_offsets = []
         self.drop_after_chunks, self.drops = drop_after_chunks, drops
         self.corrupt_chunk, self.corruptions = corrupt_chunk, corruptions
         self.manifest_failures = manifest_failures
@@ -88,7 +88,7 @@ async def test_resumes_after_connection_drop(media_dir, tmp_path):
     async with serving(media_dir, drop_after_chunks=2, drops=1) as (stub, servicer):
         result = await download_file(stub, "sample", dest, policy=FAST)
 
-    assert servicer.download_offsets == [0, 2 * CHUNK]   # second call did not start over
+    assert servicer.download_offsets == [0, 2 * CHUNK]
     assert result.attempts == 2
     assert dest.read_bytes() == source_bytes(media_dir)
 

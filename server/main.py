@@ -1,7 +1,3 @@
-"""Server entry point.
-
-    python -m server.main --media-dir media
-"""
 from __future__ import annotations
 
 import argparse
@@ -22,10 +18,10 @@ DEFAULT_PORT = 50051
 DEFAULT_GRACE_S = 10.0
 
 SERVER_OPTIONS = [
-    ("grpc.keepalive_time_ms", 30_000),                             # ping clients every 30 s
-    ("grpc.keepalive_timeout_ms", 10_000),                          # no answer in 10 s = dead
-    ("grpc.http2.min_recv_ping_interval_without_data_ms", 20_000),  # accept pings every >= 20 s
-    ("grpc.http2.max_pings_without_data", 0),                       # allow pings on idle streams
+    ("grpc.keepalive_time_ms", 30_000),
+    ("grpc.keepalive_timeout_ms", 10_000),
+    ("grpc.http2.min_recv_ping_interval_without_data_ms", 20_000),
+    ("grpc.http2.max_pings_without_data", 0),
 ]
 
 log = logging.getLogger("server")
@@ -51,7 +47,7 @@ async def serve(host: str, port: int, media_dir: Path, grace_s: float,
         try:
             loop.add_signal_handler(sig, stop.set)
         except (NotImplementedError, RuntimeError):
-            pass  # Windows: Ctrl+C arrives as KeyboardInterrupt and still reaches `finally`
+            pass
 
     try:
         bound_port = server.add_insecure_port(address)

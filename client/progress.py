@@ -1,4 +1,3 @@
-"""Remember how much of a download is verified, so it can resume after a failure."""
 from __future__ import annotations
 
 import hashlib
@@ -13,9 +12,9 @@ PROGRESS_SUFFIX = ".progress"
 
 @dataclass(frozen=True)
 class FileIdentity:
-    """One exact version of a file. Saved progress is only valid for the same version."""
+    """El progreso solo se puede reutilizar para esta misma versión del archivo."""
     file_id: str
-    file_hash: str   # hex
+    file_hash: str  # Hash en hexadecimal.
     total_size: int
     chunk_size: int
 
@@ -30,7 +29,7 @@ class ProgressStore:
         return cls(dest.with_name(dest.name + PROGRESS_SUFFIX))
 
     def load(self, identity: FileIdentity) -> Optional[int]:
-        """Saved verified offset, or None if missing, unreadable or for another version."""
+        """Devuelve el avance válido o None si falta, está dañado o es de otra versión."""
         try:
             data = json.loads(self.path.read_text())
         except (OSError, ValueError):
@@ -45,7 +44,7 @@ class ProgressStore:
         return offset
 
     def save(self, identity: FileIdentity, verified_offset: int) -> None:
-        """Atomic and durable: write a temp file, fsync it, then rename it over the old one."""
+        """Sincroniza el progreso en un temporal antes de reemplazar el archivo anterior."""
         with self._tmp.open("w") as f:
             json.dump({"identity": asdict(identity), "verified_offset": verified_offset}, f)
             f.flush()
@@ -59,7 +58,7 @@ class ProgressStore:
 
 def find_verified_prefix(path: Path, chunk_size: int, total_size: int,
                          chunk_hashes: Sequence[bytes]) -> int:
-    """Hash the file from the start; return where the first wrong (or missing) chunk begins."""
+    """Busca el primer bloque incompleto o con un hash incorrecto."""
     offset = 0
     with path.open("rb") as f:
         for expected in chunk_hashes:

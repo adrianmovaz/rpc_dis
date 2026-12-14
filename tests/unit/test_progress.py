@@ -42,11 +42,11 @@ def test_find_verified_prefix(tmp_path):
     hashes = [hashlib.sha256(data[i:i + 1024]).digest() for i in range(0, 2500, 1024)]
     path = tmp_path / "out.bin"
 
-    path.write_bytes(data[:2048] + bytes(452))   # last chunk never arrived (zeros)
+    path.write_bytes(data[:2048] + bytes(452))  # El último bloque sigue vacío.
     assert find_verified_prefix(path, 1024, 2500, hashes) == 2048
 
-    path.write_bytes(data)                       # complete
+    path.write_bytes(data)
     assert find_verified_prefix(path, 1024, 2500, hashes) == 2500
 
-    path.write_bytes(bytes(2500))                # nothing downloaded yet
+    path.write_bytes(bytes(2500))
     assert find_verified_prefix(path, 1024, 2500, hashes) == 0

@@ -1,8 +1,7 @@
 syntax = "proto3";
 package distribution.v1;
 
-// - Download: full copy, FIFO admission, shared payload budget.
-// - Play: progressive viewing, admission by bandwidth, paced chunks.
+// Descarga en cola FIFO y reproduce según la capacidad de red disponible.
 service Distribution {
   rpc ListFiles   (ListFilesRequest) returns (ListFilesResponse);
   rpc GetManifest (ManifestRequest)  returns (Manifest);
@@ -17,9 +16,9 @@ message ListFilesResponse {
 }
 
 message FileInfo {
-  string file_id     = 1;  // e.g. "movie-720p", "movie-original"
+  string file_id     = 1;
   uint64 total_size  = 2;  // bytes
-  uint32 bitrate_bps = 3;  // 0 = not available for streaming
+  uint32 bitrate_bps = 3;  // Cero deshabilita la reproducción.
   string description = 4;
 }
 
@@ -30,16 +29,16 @@ message ManifestRequest {
 message Manifest {
   string file_id        = 1;
   uint64 total_size     = 2;
-  uint32 chunk_size     = 3;  // 1 MiB
-  repeated bytes hashes = 4;  // SHA-256 (32 raw bytes) of each chunk, in order
-  bytes  file_hash      = 5;  // SHA-256 of the whole file
-  uint32 bitrate_bps    = 6; // nominal content bits/s; 0 disables playback
+  uint32 chunk_size     = 3;  // Tamaño de bloque en bytes.
+  repeated bytes hashes = 4;  // SHA-256 de cada bloque, en orden; 32 bytes por hash.
+  bytes  file_hash      = 5;  // SHA-256 del archivo completo.
+  uint32 bitrate_bps    = 6;  // Bitrate nominal en bits/s; cero deshabilita la reproducción.
 }
 
 message DownloadRequest {
   string file_id     = 1;
-  string student_id  = 2;  // UUID stored on the client (logs only)
-  uint64 from_offset = 3;  // multiple of chunk_size; 0 = from the start
+  string student_id  = 2;  // Identificador local usado solo en los registros.
+  uint64 from_offset = 3;  // Alineado al bloque o igual al tamaño total; cero inicia desde el principio.
 }
 
 message DownloadEvent {
@@ -50,8 +49,8 @@ message DownloadEvent {
 }
 
 message Queued {
-  uint32 position = 1;  // 1 = next in line
-  uint32 waiting  = 2;  // total clients waiting
+  uint32 position = 1;  // Uno indica el siguiente turno.
+  uint32 waiting  = 2;  // Clientes en espera.
 }
 
 message PlayRequest {

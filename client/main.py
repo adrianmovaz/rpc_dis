@@ -1,8 +1,3 @@
-"""Command line client.
-
-    python -m client.main list
-    python -m client.main download movie-original --dest movie.mp4
-"""
 from __future__ import annotations
 
 import argparse
@@ -26,7 +21,7 @@ LIST_TIMEOUT_S = 10
 
 
 def get_student_id() -> str:
-    """A random id created on first use and reused afterwards (only for server logs)."""
+    """Conserva un identificador local que solo se usa en los registros del servidor."""
     try:
         student_id = ID_FILE.read_text().strip()
         if student_id:
@@ -39,8 +34,6 @@ def get_student_id() -> str:
 
 
 class ProgressPrinter:
-    """One updating line with percentage and speed (at most twice per second)."""
-
     def __init__(self) -> None:
         self._last_print = 0.0
         self._announced_resume = False

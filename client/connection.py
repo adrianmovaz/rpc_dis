@@ -1,4 +1,3 @@
-"""Channel creation, keepalive and retry policy for the client."""
 from __future__ import annotations
 
 import random
@@ -7,8 +6,7 @@ from typing import Callable, Optional
 
 import grpc
 
-# Ping the server every 30 s while a call is active; no answer in 10 s = dead connection.
-# The server accepts client pings every >= 20 s, so these values are compatible.
+# Comprueba la conexión cada 30 s durante una llamada; espera respuesta hasta 10 s.
 CLIENT_OPTIONS = [
     ("grpc.keepalive_time_ms", 30_000),
     ("grpc.keepalive_timeout_ms", 10_000),
@@ -17,14 +15,14 @@ CLIENT_OPTIONS = [
 ]
 
 RETRYABLE_CODES = frozenset({
-    grpc.StatusCode.UNAVAILABLE,         # server down, restarting or unreachable
-    grpc.StatusCode.RESOURCE_EXHAUSTED,  # server busy
-    grpc.StatusCode.CANCELLED,           # call cancelled by the server
+    grpc.StatusCode.UNAVAILABLE,
+    grpc.StatusCode.RESOURCE_EXHAUSTED,
+    grpc.StatusCode.CANCELLED,
     grpc.StatusCode.ABORTED,
-    grpc.StatusCode.DEADLINE_EXCEEDED,   # only unary calls have deadlines; they are reads
+    grpc.StatusCode.DEADLINE_EXCEEDED,  # Solo las consultas de lectura tienen un tiempo límite.
 })
 
-MAX_EXPONENT = 64  # avoids float overflow after thousands of attempts
+MAX_EXPONENT = 64  # Evita desbordamientos tras muchos reintentos.
 
 
 def create_channel(address: str) -> grpc.aio.Channel:
@@ -36,7 +34,7 @@ def is_retryable(error: BaseException) -> bool:
 
 
 class RetriesExhausted(Exception):
-    """No attempts left."""
+    """Se agotaron los reintentos."""
 
 
 @dataclass(frozen=True)
@@ -44,12 +42,12 @@ class RetryPolicy:
     initial_delay_s: float = 0.5
     max_delay_s: float = 30.0
     multiplier: float = 2.0
-    jitter: float = 0.2                  # +-20 % random variation
-    max_attempts: Optional[int] = None   # None = keep retrying until the user stops it
+    jitter: float = 0.2  # Variación aleatoria de ±20 %.
+    max_attempts: Optional[int] = None  # None permite reintentar hasta que el usuario lo detenga.
 
 
 class Backoff:
-    """Exponential backoff with jitter: 0.5 s, 1 s, 2 s, 4 s ... up to max_delay_s."""
+    """Aumenta la espera entre reintentos con una variación aleatoria."""
 
     def __init__(self, policy: RetryPolicy, rng: Callable[[], float] = random.random) -> None:
         self.policy = policy

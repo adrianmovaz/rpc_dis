@@ -1,4 +1,3 @@
-"""Shared file safety for downloads and optional playback copies (Unix clients)."""
 from __future__ import annotations
 
 import asyncio
@@ -8,7 +7,7 @@ from pathlib import Path
 
 
 async def run_io(function, *args):
-    """Finish a worker before cancellation can close the file it is using."""
+    """Espera al trabajo de disco antes de permitir que una cancelación cierre el archivo."""
     task = asyncio.create_task(asyncio.to_thread(function, *args))
     try:
         return await asyncio.shield(task)
@@ -21,7 +20,7 @@ async def run_io(function, *args):
 def destination_lock(dest: Path):
     dest = dest.resolve()
     dest.parent.mkdir(parents=True, exist_ok=True)
-    # Keep this inode: unlinking a flock file can let a third writer bypass it.
+    # No borres el archivo de bloqueo: otro proceso podría saltarse la protección.
     with dest.with_name(dest.name + ".lock").open("a") as lock:
         try:
             fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)

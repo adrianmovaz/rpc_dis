@@ -1,4 +1,3 @@
-"""Verified, bounded playback through mpv stdin, with an optional resumable copy."""
 from __future__ import annotations
 
 import asyncio
@@ -27,7 +26,7 @@ class PlaybackResult:
 
 
 async def verified_blocks(stub, manifest, student_id: str = ""):
-    """Validate offsets, lengths and hashes before emitting a verification block."""
+    """Entrega cada bloque solo después de verificar su posición, tamaño y hash."""
     call = stub.Play(pb.PlayRequest(file_id=manifest.file_id, student_id=student_id))
     offset = 0
     buffer = bytearray()
@@ -111,7 +110,7 @@ async def play_file(stub, file_id: str, save: Path | None = None,
                     if await run_io(_hash_file, save) != manifest.file_hash:
                         raise DownloadError("saved playback file failed final verification")
                     store.delete()
-                await waiter  # let the player finish consuming its buffer
+                await waiter  # Espera a que el reproductor consuma los datos pendientes.
             if process.returncode not in (0, None):
                 raise DownloadError(f"player exited with status {process.returncode}")
             return PlaybackResult(received, manifest.total_size,
@@ -128,7 +127,7 @@ async def play_file(stub, file_id: str, save: Path | None = None,
                 if f is not None:
                     try:
                         await run_io(_sync, f)
-                        # Successful verification already removed the sidecar.
+                        # La verificación final elimina el archivo de progreso.
                         if store.path.exists():
                             await run_io(store.save, identity, received)
                     finally:

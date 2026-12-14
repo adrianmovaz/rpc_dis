@@ -1,4 +1,3 @@
-"""Playback pacing and shared payload budget, independent of gRPC."""
 from __future__ import annotations
 
 import asyncio
@@ -20,12 +19,7 @@ class Pacer:
 
 
 class Bandwidth:
-    """A global token bucket plus a shared download bucket.
-
-    Playback reserves its sustained rate. Downloads use the unreserved rate.
-    Both modes consume the global bucket, including playback startup bursts.
-    All methods run on one asyncio event loop.
-    """
+    """Limita el tráfico total y deja a las descargas la capacidad no reservada."""
     def __init__(self, capacity: float, max_streams: int = 50,
                  quantum: int = 64 * 1024, clock=time.monotonic):
         if not math.isfinite(capacity) or capacity <= 0 or max_streams < 1 or quantum < 1:
@@ -56,7 +50,7 @@ class Bandwidth:
             return None
         token = object()
         self._streams[token] = rate
-        # Do not let old download credits bypass the newly reserved capacity.
+        # Descarta el saldo anterior de descargas al reservar capacidad para reproducción.
         self._download_tokens = 0.0
         return token
 

@@ -26,8 +26,7 @@ if _version_not_supported:
 
 
 class DistributionStub:
-    """- Download: full copy, FIFO admission, shared payload budget.
-    - Play: progressive viewing, admission by bandwidth, paced chunks.
+    """Descarga en cola FIFO y reproduce según la capacidad de red disponible.
     """
 
     def __init__(self, channel):
@@ -59,8 +58,7 @@ class DistributionStub:
 
 
 class DistributionServicer:
-    """- Download: full copy, FIFO admission, shared payload budget.
-    - Play: progressive viewing, admission by bandwidth, paced chunks.
+    """Descarga en cola FIFO y reproduce según la capacidad de red disponible.
     """
 
     def ListFiles(self, request, context):
@@ -119,8 +117,7 @@ def add_DistributionServicer_to_server(servicer, server):
 
  # This class is part of an EXPERIMENTAL API.
 class Distribution:
-    """- Download: full copy, FIFO admission, shared payload budget.
-    - Play: progressive viewing, admission by bandwidth, paced chunks.
+    """Descarga en cola FIFO y reproduce según la capacidad de red disponible.
     """
 
     @staticmethod

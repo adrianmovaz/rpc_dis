@@ -136,11 +136,11 @@ async def test_fifo_wait_notifications_and_cancellation(media):
         assert (await first.read()).queued.position == 1
         second = stub.Download(pb.DownloadRequest(file_id="sample"))
         assert (await second.read()).queued.position == 2
-        # A notification timeout must not cancel the admission future.
+        # Esperar otra notificación no debe cancelar el turno.
         assert (await first.read()).queued.position == 1
         first.cancel()
         await wait_for(lambda: servicer.scheduler.waiting == 1)
-        # Already-buffered notifications can still describe the old position.
+        # Las notificaciones pendientes pueden conservar la posición anterior.
         async with asyncio.timeout(1):
             while (await second.read()).queued.position != 1:
                 pass
@@ -186,8 +186,7 @@ async def test_mixed_transfers_respect_aggregate_payload_budget(media, tmp_path)
 
 
 async def test_low_bitrate_playback_delivers_headers_without_sustained_rate_wait(tmp_path):
-    # A long MP4 may need several MiB of headers before it can start decoding.
-    # At 1.3 Mbps, the old three-second burst delayed the third block by 13 s.
+    # La ráfaga anterior retrasaba estas cabeceras unos 13 s a 1.3 Mbps.
     source = tmp_path / "headers.mp4"
     source.write_bytes(b"x" * (5 * 1024 * 1024))
     write_json_atomic(tmp_path / "headers.mp4.manifest.json",

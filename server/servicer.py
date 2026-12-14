@@ -1,4 +1,3 @@
-"""gRPC servicer: translates protobuf requests into catalog operations."""
 from __future__ import annotations
 
 import asyncio
@@ -71,8 +70,7 @@ class DistributionServicer(pb_grpc.DistributionServicer):
                 except asyncio.TimeoutError:
                     pass
             while offset < entry.total_size:
-                # Shape in small messages internally, preserving Download's
-                # manifest-sized chunks on the wire.
+                # Aplica el límite por partes sin cambiar los bloques enviados al cliente.
                 await self.bandwidth.consume(
                     min(entry.chunk_size, entry.total_size - offset), download=True)
                 data = entry.read(offset, entry.chunk_size)
@@ -101,9 +99,7 @@ class DistributionServicer(pb_grpc.DistributionServicer):
                                 "no playback capacity; try again later")
         offset = request.from_offset
         sent = 0
-        # Long MP4s can have several MiB of headers before the first frame.
-        # Send those promptly and allow at least one full verification block;
-        # the global bandwidth bucket still limits every byte of this burst.
+        # Adelanta las cabeceras MP4 y un bloque completo sin superar el límite global.
         burst = max(4 * 1024 * 1024, entry.chunk_size,
                     int(entry.bitrate_bps / 8 * self.burst_seconds))
         pacer = Pacer(rate, burst)
@@ -112,7 +108,7 @@ class DistributionServicer(pb_grpc.DistributionServicer):
                  self.bandwidth.spectators)
         try:
             while offset < entry.total_size:
-                # Never cross a verification-block boundary in one message.
+                # Cada mensaje debe permanecer dentro de un bloque de verificación.
                 size = min(256 * 1024, entry.chunk_size - offset % entry.chunk_size,
                            entry.total_size - offset)
                 await asyncio.sleep(pacer.delay(sent + size))
@@ -134,8 +130,7 @@ class DistributionServicer(pb_grpc.DistributionServicer):
 
     @staticmethod
     async def _validate_offset(entry: CatalogEntry, offset: int, context) -> None:
-        # The end of the file is always valid ("I already have everything"), even when
-        # the file size is not a multiple of chunk_size.
+        # El final del archivo también es válido, aunque el último bloque sea parcial.
         aligned = offset % entry.chunk_size == 0 or offset == entry.total_size
         if offset > entry.total_size or not aligned:
             await context.abort(
