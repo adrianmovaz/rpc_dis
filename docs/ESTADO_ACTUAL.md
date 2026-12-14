@@ -119,23 +119,33 @@ No añadir videos al control de versiones.
 
 ## Comandos para retomar
 
+Continuación de usabilidad: el Makefile ahora elige la `.venv` automáticamente
+y ofrece `help`, `list`, `play`, `download`, `prepare` y `load`, además de `serve`.
+README.md contiene los ejemplos cortos y las variables configurables.
+Se validaron los argumentos y rutas con espacios sin convertir videos, `make check`
+y `make test TEST_ARGS=tests/unit`: **27 pruebas pasan en 0.06 s**.
+La suite completa registrada arriba corresponde al cambio de arranque.
+Esta simplificación de comandos se incluye en la entrega de usabilidad junto
+con el README resumido. `.gitignore` excluye también `.codex/` y `.junie`;
+sus reglas para `AGENTS.md` y `plan.md` no retiran esos archivos ya versionados.
+
 Desde la raíz, con la `.venv` existente. ffmpeg, ffprobe y mpv están instalados
 en este Mac; mpv se instaló con Homebrew durante la implementación.
 
 ```sh
 # Terminal 1: servidor local con las versiones ya preparadas
-PYTHONPATH=generated:. .venv/bin/python -m server.main --host 127.0.0.1 --media-dir media --capacity-mbps 90 --max-downloads 2 --max-streams 50
+make serve HOST=127.0.0.1
 
 # Terminal 2: cliente
-PYTHONPATH=generated:. .venv/bin/python -m client.main list
-PYTHONPATH=generated:. .venv/bin/python -m client.main play movie-720p
-PYTHONPATH=generated:. .venv/bin/python -m client.main play movie-720p --save /tmp/copia-nueva-720p.mp4
+make list
+make play
+make play SAVE=/tmp/copia-nueva-720p.mp4
 ```
 
-`--save` necesita una ruta nueva. Para terminar una copia existente:
+`SAVE` necesita una ruta nueva. Para terminar una copia existente:
 
 ```sh
-PYTHONPATH=generated:. .venv/bin/python -m client.main download movie-720p --dest /tmp/copia-nueva-720p.mp4
+make download FILE=movie-720p DEST=/tmp/copia-nueva-720p.mp4
 ```
 
 90 Mbps es un presupuesto inicial de datos, no una capacidad de red medida. Las

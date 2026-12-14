@@ -16,14 +16,22 @@ unless needed for the user's next request.
 - `tests/unit/` and `tests/integration/`: pytest coverage, including real local gRPC servers and interrupted downloads.
 
 ## Development commands
-Use the existing `.venv` when available. Run commands from the repository root.
+Run commands from the repository root. The Makefile selects `.venv/bin/python`
+when available, falling back to `python3`; `PYTHON=...` still overrides it.
 
 ```sh
-make install PYTHON=.venv/bin/python
-make proto PYTHON=.venv/bin/python
-make check PYTHON=.venv/bin/python
-make test PYTHON=.venv/bin/python
+make help
+make install
+make proto
+make check
+make test
 ```
+
+Daily commands: `make serve`, `make list`, `make play`, `make download`.
+Set `SERVER=host:port` in the environment or on the make command line for remote
+clients. Use `FILE` to choose a catalog ID, `DEST` for download output and `SAVE`
+for optional playback saving. `make prepare VIDEO="path.mp4"` prepares media;
+`make load CLIENTS=5` runs a mixed load simulation. See README.md for options.
 
 The makefile exports `PYTHONPATH=generated:.`. For direct invocations, set it explicitly:
 

@@ -1,120 +1,99 @@
-# Distribución de película por RPC
+# Distribución de video por RPC
 
-Servidor Python con gRPC asíncrono y cliente de consola para descargar o ver una
-película desde el principio mientras llegan los datos. Clientes Ubuntu; servidor
-Ubuntu o macOS. El alcance y las fases están en [plan.md](plan.md).
+Aplicación de consola en Python y gRPC para distribuir videos en una red local.
+Permite descargar con reanudación, reproducir mientras llegan los datos y guardar
+una copia durante la reproducción. Verifica la integridad con SHA-256 y controla
+las descargas simultáneas y el uso del ancho de banda.
 
-## Instalar
+Servidor en Ubuntu o macOS; clientes Ubuntu con mpv. Cada usuario empieza a ver
+el video cuando lo solicita. La calidad permanece fija durante la reproducción.
 
-Usar Python 3.11 o posterior y ejecutar los comandos desde la raíz del proyecto.
-En Ubuntu, instalar las herramientas de video en los equipos que las necesiten:
+## Instalación
+
+Requiere Python 3.11 o posterior y `make`. Desde la raíz del proyecto, en Ubuntu:
 
 ```sh
-sudo apt install python3-venv ffmpeg mpv
+sudo apt install make python3-venv ffmpeg mpv
 python3 -m venv .venv
-.venv/bin/python -m pip install -r requirements.txt
-make check PYTHON=.venv/bin/python
+make install
+make check
 ```
 
-En macOS, las herramientas de video pueden instalarse con `brew install ffmpeg
-mpv`. El servidor no necesita mpv; ffmpeg/ffprobe se usan para preparar el contenido.
-Regenerar los stubs con el entorno que se utilizará para ejecutar la aplicación.
+En macOS, instalar las herramientas de video con `brew install ffmpeg mpv` y
+ejecutar los mismos pasos desde `python3 -m venv .venv`.
+ffmpeg y ffprobe se usan para preparar videos; mpv para reproducirlos.
+Los comandos seleccionan `.venv` automáticamente, sin necesidad de activarla.
 
-## Preparar la película
+## Uso
+
+**1. Preparar el video en el servidor, una sola vez:**
 
 ```sh
-PYTHON=.venv/bin/python bash tools/prepare_video.sh /ruta/pelicula.mp4 media
+make prepare VIDEO="/ruta/pelicula.mp4"
 ```
 
-Produce `movie_720p.mp4` para reproducción, `movie_original.mp4` para descarga y
-sus manifiestos. La versión 720p usa H.264/AAC con bitrate limitado y MP4 faststart;
-el original conserva los codecs y debe ser compatible con MP4. Se admite video
-sin pista de audio. La preparación recodifica una sola vez, antes de servir.
-Los archivos generados existentes se reemplazan al repetir este comando.
+Actualmente genera en `media/` una versión original para descargar y otra 720p
+para reproducir, con sus manifiestos de verificación. Repetir este comando
+reemplaza esos archivos; si ya están preparados, omitirlo. No modificar los
+archivos mientras el servidor los sirve.
 
-No modificar el contenido mientras el servidor lo sirve. Si cambia, regenerar
-el manifiesto y reiniciar el servidor. El catálogo rechaza manifiestos cuyo tamaño
-o fecha de modificación ya no coincide con el archivo.
-
-## Servidor
+**2. Iniciar el servidor:**
 
 ```sh
-PYTHONPATH=generated:. .venv/bin/python -m server.main \
-  --host 0.0.0.0 --port 50051 --media-dir media \
-  --max-downloads 2 --capacity-mbps 90 --max-streams 50
+make serve
 ```
 
-`--capacity-mbps` es el presupuesto de datos de la aplicación, no una medición de
-la red. El valor 90 es inicial: reemplazarlo por una capacidad sostenible medida,
-dejando margen para otros usos y sobrecarga. Las descargas comparten el presupuesto
-que no está reservado a reproducción. Los envíos iniciales también consumen el
-presupuesto global. `--max-downloads` limita descargas activas y el resto espera
-en FIFO; `--max-streams` añade un máximo de reproducciones, además del límite por
-bitrate. Si no hay capacidad para un espectador, Play responde RESOURCE_EXHAUSTED.
-
-Play permite una ráfaga inicial de al menos 4 MiB y un bloque de verificación
-para recibir pronto las cabeceras MP4. Esa ráfaga comparte el límite global;
-el arranque con muchos espectadores depende de la capacidad disponible.
-
-Permitir TCP 50051 en el firewall del servidor para la red local. Sustituir
-`IP_SERVIDOR` en los clientes por su dirección accesible. La conexión actual usa
-gRPC sin TLS, para el escenario de red local del proyecto.
-
-## Cliente Ubuntu
+**3. En una terminal de cada cliente:**
 
 ```sh
-PYTHONPATH=generated:. .venv/bin/python -m client.main --server IP_SERVIDOR:50051 list
-PYTHONPATH=generated:. .venv/bin/python -m client.main --server IP_SERVIDOR:50051 download movie-original --dest pelicula.mp4
-PYTHONPATH=generated:. .venv/bin/python -m client.main --server IP_SERVIDOR:50051 play movie-720p
-PYTHONPATH=generated:. .venv/bin/python -m client.main --server IP_SERVIDOR:50051 play movie-720p --save copia-720p.mp4
+export SERVER=IP_SERVIDOR:50051
+make list       # Consultar videos disponibles
+make play       # Ver el video desde el principio
+make download   # Descargar el original
 ```
 
-Cada espectador empieza desde el principio cuando lo solicita. mpv recibe los
-datos por stdin después de verificar cada bloque. Adelantar a partes todavía no
-recibidas no está soportado. Cerrar mpv detiene el RPC y libera su cupo.
+Sustituir `IP_SERVIDOR` por la IP real y permitir TCP 50051 en el servidor.
+Para probar en el mismo equipo, omitir `export SERVER`: usa `localhost:50051`.
+La conexión está pensada para una red local de confianza, sin autenticación ni TLS.
+Cerrar mpv detiene la reproducción; Ctrl+C detiene el cliente o el servidor.
 
-`--save` requiere una ruta nueva y conserva la misma versión reproducida. Ante
-una interrupción, completar la copia mediante `download movie-720p --dest
-copia-720p.mp4`. Volver a ejecutar `play --save` no sobrescribe un archivo existente.
-Si Play falla por red o por falta de capacidad, informa el error; se puede repetir
-el comando desde el principio. La reanudación automática corresponde a Download.
+## Comandos principales
 
-Las descargas verifican SHA-256, guardan progreso en `.progress` y se reanudan al
-repetir el mismo comando. El tamaño del archivo preasignado no indica progreso.
-Antes de reanudar se verifica el prefijo local, lo que también detecta cambios
-posteriores pero puede tardar con archivos grandes. Los archivos `.lock` evitan
-dos escritores sobre el mismo destino; pueden permanecer vacíos tras terminar.
+| Comando | Qué hace |
+|---|---|
+| `make help` | Muestra los comandos disponibles. |
+| `make list` | Lista los archivos y sus identificadores. |
+| `make play` | Reproduce `movie-720p` sin guardar una copia permanente. |
+| `make play SAVE=copia.mp4` | Reproduce y guarda el mismo video en una sola transferencia. |
+| `make download` | Descarga o reanuda el original en `movie-original.mp4`. |
+| `make download FILE=movie-720p DEST=copia.mp4` | Descarga o reanuda el video elegido en la ruta indicada. |
+| `make serve CAPACITY=75` | Inicia el servidor con un presupuesto de 75 Mbps. |
+| `make test` | Ejecuta las pruebas automatizadas. |
+| `make load CLIENTS=5` | Simula cinco clientes mixtos y guarda `/tmp/rpc-load.json`. |
 
-## Verificar
+`FILE` elige el identificador del catálogo; `DEST` es la ruta de descarga y `SAVE`
+la copia opcional durante reproducción. Usar comillas en rutas con espacios.
+Se puede indicar el servidor por comando: `make list SERVER=192.168.1.10:50051`.
+
+Para reanudar una descarga, repetir el mismo comando. `SAVE` necesita una ruta
+nueva; si se interrumpe, completar la copia con:
 
 ```sh
-make test PYTHON=.venv/bin/python
-.venv/bin/python -m pytest -q -m 'not media'
-.venv/bin/python -m pytest -q -m media
+make download FILE=movie-720p DEST=copia.mp4
 ```
 
-Las pruebas de integración abren puertos en loopback. La prueba `media` genera un
-video con audio, prepara ambas versiones y comprueba con mpv real, sin ventana,
-que reproduce antes de completar la transferencia. Se omite si faltan ffmpeg,
-ffprobe o mpv. No sustituye una revisión audiovisual en un cliente Ubuntu.
+## Capacidad y límites
 
-## Carga
+El servidor usa `media/`, puerto 50051, 2 descargas activas y un máximo de
+50 reproducciones, sujeto a capacidad disponible. Estos valores se ajustan con
+`MEDIA`, `PORT`, `MAX_DOWNLOADS`, `MAX_STREAMS` y `CAPACITY` en `make serve`.
 
-```sh
-PYTHONPATH=generated:. .venv/bin/python tools/simulate_clients.py \
-  --server IP_SERVIDOR:50051 --mode mixed --clients 50 \
-  --file-id movie-original --play-file-id movie-720p \
-  --timeout 21600 --report /tmp/rpc-load.json
-```
+El presupuesto inicial es 90 Mbps; debe ajustarse a la red medida. Las pruebas
+locales no garantizan 50 reproducciones fluidas en el salón. No hay cambio
+automático de calidad ni búsqueda hacia partes todavía no recibidas.
+La simulación de carga no reproduce audio/video y necesita espacio para las
+descargas temporales.
 
-En modo `mixed`, la mitad reproduce y la otra mitad descarga. También existen
-`--mode download` y `--mode play`. Las copias se guardan en un directorio temporal
-y se eliminan al terminar; `--output RUTA` permite conservarlas. Asegurar espacio:
-25 copias de 4 GB ocupan aproximadamente 100 GB. El JSON informa tiempos, bytes,
-errores y pausas de un modelo de búfer; este consumidor no decodifica video.
-
-La suite comprueba carga mixta con 5, 10 y 50 clientes locales sobre un archivo
-pequeño. Queda pendiente la película real de 4 GB y un piloto con cinco clientes
-Ubuntu, seguido de 50 en la red física. Medir por separado servidor por cable y
-por Wi-Fi antes de prometer 50 reproducciones sin pausas.
-
+El alcance está en [plan.md](plan.md), los resultados en
+[docs/PRUEBAS.md](docs/PRUEBAS.md) y el estado para continuar en
+[docs/ESTADO_ACTUAL.md](docs/ESTADO_ACTUAL.md).
