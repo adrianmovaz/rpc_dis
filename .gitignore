@@ -189,8 +189,9 @@ tests/data
 /media/
 .DS_Store
 
-# Local agent files (already tracked files remain versioned)
+# Local agent files and implementation plan
 AGENTS.md
+agents.md
 plan.md
 .junie
 .codex/

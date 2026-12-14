@@ -126,8 +126,9 @@ Se validaron los argumentos y rutas con espacios sin convertir videos, `make che
 y `make test TEST_ARGS=tests/unit`: **27 pruebas pasan en 0.06 s**.
 La suite completa registrada arriba corresponde al cambio de arranque.
 Esta simplificación de comandos se incluye en la entrega de usabilidad junto
-con el README resumido. `.gitignore` excluye también `.codex/` y `.junie`;
-sus reglas para `AGENTS.md` y `plan.md` no retiran esos archivos ya versionados.
+con el README resumido. Por solicitud posterior del usuario, `AGENTS.md`,
+`plan.md` y `.junie/` se retiran del seguimiento de Git y se conservan localmente.
+`.gitignore` los excluye junto con `.codex/`.
 
 Desde la raíz, con la `.venv` existente. ffmpeg, ffprobe y mpv están instalados
 en este Mac; mpv se instaló con Homebrew durante la implementación.
