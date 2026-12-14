@@ -93,7 +93,3 @@ locales no garantizan 50 reproducciones fluidas en el salón. No hay cambio
 automático de calidad ni búsqueda hacia partes todavía no recibidas.
 La simulación de carga no reproduce audio/video y necesita espacio para las
 descargas temporales.
-
-El alcance está en [plan.md](plan.md), los resultados en
-[docs/PRUEBAS.md](docs/PRUEBAS.md) y el estado para continuar en
-[docs/ESTADO_ACTUAL.md](docs/ESTADO_ACTUAL.md).
