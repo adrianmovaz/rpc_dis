@@ -88,8 +88,3 @@ El servidor usa `media/`, puerto 50051, 2 descargas activas y un máximo de
 50 reproducciones, sujeto a capacidad disponible. Estos valores se ajustan con
 `MEDIA`, `PORT`, `MAX_DOWNLOADS`, `MAX_STREAMS` y `CAPACITY` en `make serve`.
 
-El presupuesto inicial es 90 Mbps; debe ajustarse a la red medida. Las pruebas
-locales no garantizan 50 reproducciones fluidas en el salón. No hay cambio
-automático de calidad ni búsqueda hacia partes todavía no recibidas.
-La simulación de carga no reproduce audio/video y necesita espacio para las
-descargas temporales.
