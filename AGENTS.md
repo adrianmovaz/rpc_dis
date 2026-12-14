@@ -1,5 +1,11 @@
 # Repository guide
 
+## Session continuation
+Read `docs/ESTADO_ACTUAL.md` when resuming: it records the latest commit, prepared
+media, actual test results, uncommitted work and next steps. `plan.md` remains the
+primary implementation plan. Do not rerun video conversion or begin optimizations
+unless needed for the user's next request.
+
 ## Project layout
 - Python asyncio/gRPC application for distributing media files with verified, resumable downloads.
 - `proto/distribution/v1/distribution.proto`: RPC contract and message definitions.

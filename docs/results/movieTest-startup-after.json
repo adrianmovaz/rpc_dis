@@ -1,0 +1,14 @@
+{
+  "file_id": "movie-720p",
+  "total_bytes": 269763700,
+  "chunk_size": 1048576,
+  "capacity_mbps": 90,
+  "metrics": {
+    "first_message_s": 0.0251,
+    "first_block_received_s": 0.1027,
+    "playback_clock_started_s": 0.3362,
+    "playback_position_s": 0.016666666666667,
+    "received_bytes_at_start": 3407872
+  },
+  "note": "Local mpv with null outputs; playback clock polled every 10 ms. Does not validate visible frames, audible sound or the physical LAN."
+}

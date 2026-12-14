@@ -52,6 +52,10 @@ presupuesto global. `--max-downloads` limita descargas activas y el resto espera
 en FIFO; `--max-streams` añade un máximo de reproducciones, además del límite por
 bitrate. Si no hay capacidad para un espectador, Play responde RESOURCE_EXHAUSTED.
 
+Play permite una ráfaga inicial de al menos 4 MiB y un bloque de verificación
+para recibir pronto las cabeceras MP4. Esa ráfaga comparte el límite global;
+el arranque con muchos espectadores depende de la capacidad disponible.
+
 Permitir TCP 50051 en el firewall del servidor para la red local. Sustituir
 `IP_SERVIDOR` en los clientes por su dirección accesible. La conexión actual usa
 gRPC sin TLS, para el escenario de red local del proyecto.

@@ -101,7 +101,12 @@ class DistributionServicer(pb_grpc.DistributionServicer):
                                 "no playback capacity; try again later")
         offset = request.from_offset
         sent = 0
-        pacer = Pacer(rate, int(entry.bitrate_bps / 8 * self.burst_seconds))
+        # Long MP4s can have several MiB of headers before the first frame.
+        # Send those promptly and allow at least one full verification block;
+        # the global bandwidth bucket still limits every byte of this burst.
+        burst = max(4 * 1024 * 1024, entry.chunk_size,
+                    int(entry.bitrate_bps / 8 * self.burst_seconds))
+        pacer = Pacer(rate, burst)
         who = request.student_id or context.peer()
         log.info("play start: %s file=%s spectators=%d", who, entry.file_id,
                  self.bandwidth.spectators)

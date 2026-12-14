@@ -183,3 +183,23 @@ async def test_mixed_transfers_respect_aggregate_payload_budget(media, tmp_path)
         assert played + downloaded.downloaded_bytes == expected_bytes
         minimum = (expected_bytes - servicer.bandwidth.quantum) / capacity
         assert elapsed >= minimum - 0.05
+
+
+async def test_low_bitrate_playback_delivers_headers_without_sustained_rate_wait(tmp_path):
+    # A long MP4 may need several MiB of headers before it can start decoding.
+    # At 1.3 Mbps, the old three-second burst delayed the third block by 13 s.
+    source = tmp_path / "headers.mp4"
+    source.write_bytes(b"x" * (5 * 1024 * 1024))
+    write_json_atomic(tmp_path / "headers.mp4.manifest.json",
+                      build_manifest(source, "headers", 1024 * 1024,
+                                     bitrate_bps=1_300_000))
+    async with serving(tmp_path) as (stub, servicer):
+        manifest = await stub.GetManifest(pb.ManifestRequest(file_id="headers"))
+        blocks = verified_blocks(stub, manifest)
+        try:
+            async with asyncio.timeout(3):
+                for _ in range(3):
+                    assert len(await anext(blocks)) == manifest.chunk_size
+        finally:
+            await blocks.aclose()
+        await wait_for(lambda: servicer.bandwidth.spectators == 0)

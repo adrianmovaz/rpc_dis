@@ -60,10 +60,11 @@ Los resultados de la validación están en `docs/PRUEBAS.md`.
 | ListFiles, GetManifest, Download | Implementados |
 | Hashes, progreso persistente, reanudación y backoff | Implementados y cubiertos por pruebas |
 | Keepalive y apagado | Implementados; apagado y reinicio real de proceso probados |
-| Preparación del video | Validada con muestra generada con audio; falta película real |
+| Preparación del video | Validada con movieTest.mp4 (729 MB); ambas versiones listas en media/ |
 | Cola de descargas | FIFO implementada y probada, incluidas cancelaciones |
 | Play y cliente reproductor | Implementados; mpv real reproduce antes del fin de la transferencia |
 | Regulación del envío | Pacing, admisión y presupuesto agregado implementados y probados |
+| Arranque de movieTest completo | 13.16 s antes y 0.34 s con ráfaga mínima de 4 MiB; un mpv local con salidas nulas |
 | Simulación de clientes | CLI con reportes JSON y modos download, play y mixed |
 | Carga local | Probada con 5, 10 y 50 clientes mixtos sobre archivo pequeño |
 | Prueba física con 50 alumnos | Pendiente: red del salón y película de 4 GB |
@@ -106,7 +107,7 @@ deben compartir el presupuesto global, evitando que 50 arranques lo saturen.
 
 Avance de implementación:
 
-- [x] Base: stubs y configuración pytest raíz; preparación con muestra sintética.
+- [x] Base: stubs y pytest raíz; preparación con muestra sintética y movieTest.mp4.
 - [x] Robustez: archivo local modificado, cancelación, reinicio real y apagado.
 - [x] FIFO: límite configurable, notificaciones y liberación sin turnos perdidos.
 - [x] Reproducción: Play, admisión y mpv por stdin con verificación previa.
@@ -117,8 +118,8 @@ Avance de implementación:
 - [ ] Medir enlace cableado y alternativa Wi-Fi del servidor.
 - [ ] Piloto audiovisual con 5 clientes Ubuntu y luego prueba física con 50.
 
-Las casillas completadas corresponden a implementación y pruebas locales; las
-fases 0 y 5 aún tienen validación externa pendiente. Los valores iniciales son
+Las casillas completadas corresponden a implementación y pruebas locales. La
+fase 5 aún requiere el piloto físico; la prueba con 4 GB también sigue pendiente. Los valores iniciales son
 2 descargas activas, 50 espectadores máximos y 90 Mbps de presupuesto de datos,
 todos configurables. No representan capacidad física medida.
 

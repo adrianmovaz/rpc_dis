@@ -1,0 +1,436 @@
+{
+  "server": "127.0.0.1:65384",
+  "mode": "mixed",
+  "clients": 50,
+  "elapsed_s": 23.3733728750085,
+  "successful": 50,
+  "bytes": 208683350,
+  "note": "Playback uses a buffer model; it does not decode audio/video or validate the physical LAN.",
+  "results": [
+    {
+      "client": 0,
+      "mode": "play",
+      "bytes": 2573895,
+      "startup_s": 3.1418814580101753,
+      "modeled_stalls": 0,
+      "ok": true,
+      "elapsed_s": 10.632673000000068
+    },
+    {
+      "client": 1,
+      "mode": "download",
+      "bytes": 5773439,
+      "attempts": 1,
+      "ok": true,
+      "elapsed_s": 13.164045541998348
+    },
+    {
+      "client": 2,
+      "mode": "play",
+      "bytes": 2573895,
+      "startup_s": 3.2192722499894444,
+      "modeled_stalls": 0,
+      "ok": true,
+      "elapsed_s": 10.681468665992725
+    },
+    {
+      "client": 3,
+      "mode": "download",
+      "bytes": 5773439,
+      "attempts": 1,
+      "ok": true,
+      "elapsed_s": 13.17200249999587
+    },
+    {
+      "client": 4,
+      "mode": "play",
+      "bytes": 2573895,
+      "startup_s": 3.475486875002389,
+      "modeled_stalls": 0,
+      "ok": true,
+      "elapsed_s": 10.720668124995427
+    },
+    {
+      "client": 5,
+      "mode": "download",
+      "bytes": 5773439,
+      "attempts": 1,
+      "ok": true,
+      "elapsed_s": 5.331625708990032
+    },
+    {
+      "client": 6,
+      "mode": "play",
+      "bytes": 2573895,
+      "startup_s": 3.394884541994543,
+      "modeled_stalls": 0,
+      "ok": true,
+      "elapsed_s": 10.787653166989912
+    },
+    {
+      "client": 7,
+      "mode": "download",
+      "bytes": 5773439,
+      "attempts": 1,
+      "ok": true,
+      "elapsed_s": 20.427515165996738
+    },
+    {
+      "client": 8,
+      "mode": "play",
+      "bytes": 2573895,
+      "startup_s": 3.442977750004502,
+      "modeled_stalls": 0,
+      "ok": true,
+      "elapsed_s": 10.776100250004674
+    },
+    {
+      "client": 9,
+      "mode": "download",
+      "bytes": 5773439,
+      "attempts": 1,
+      "ok": true,
+      "elapsed_s": 16.89378441699955
+    },
+    {
+      "client": 10,
+      "mode": "play",
+      "bytes": 2573895,
+      "startup_s": 3.0946138750005048,
+      "modeled_stalls": 0,
+      "ok": true,
+      "elapsed_s": 10.750787417011452
+    },
+    {
+      "client": 11,
+      "mode": "download",
+      "bytes": 5773439,
+      "attempts": 1,
+      "ok": true,
+      "elapsed_s": 15.593365207998431
+    },
+    {
+      "client": 12,
+      "mode": "play",
+      "bytes": 2573895,
+      "startup_s": 3.3557976669981144,
+      "modeled_stalls": 0,
+      "ok": true,
+      "elapsed_s": 10.560595417002332
+    },
+    {
+      "client": 13,
+      "mode": "download",
+      "bytes": 5773439,
+      "attempts": 1,
+      "ok": true,
+      "elapsed_s": 19.212488749995828
+    },
+    {
+      "client": 14,
+      "mode": "play",
+      "bytes": 2573895,
+      "startup_s": 3.44820204199641,
+      "modeled_stalls": 0,
+      "ok": true,
+      "elapsed_s": 10.602821374995983
+    },
+    {
+      "client": 15,
+      "mode": "download",
+      "bytes": 5773439,
+      "attempts": 1,
+      "ok": true,
+      "elapsed_s": 19.197401625002385
+    },
+    {
+      "client": 16,
+      "mode": "play",
+      "bytes": 2573895,
+      "startup_s": 2.848978750000242,
+      "modeled_stalls": 0,
+      "ok": true,
+      "elapsed_s": 10.515439374998095
+    },
+    {
+      "client": 17,
+      "mode": "download",
+      "bytes": 5773439,
+      "attempts": 1,
+      "ok": true,
+      "elapsed_s": 20.38055354100652
+    },
+    {
+      "client": 18,
+      "mode": "play",
+      "bytes": 2573895,
+      "startup_s": 3.406918707987643,
+      "modeled_stalls": 0,
+      "ok": true,
+      "elapsed_s": 10.826942707994021
+    },
+    {
+      "client": 19,
+      "mode": "download",
+      "bytes": 5773439,
+      "attempts": 1,
+      "ok": true,
+      "elapsed_s": 21.46985316601058
+    },
+    {
+      "client": 20,
+      "mode": "play",
+      "bytes": 2573895,
+      "startup_s": 3.190181833007955,
+      "modeled_stalls": 0,
+      "ok": true,
+      "elapsed_s": 10.665496625006199
+    },
+    {
+      "client": 21,
+      "mode": "download",
+      "bytes": 5773439,
+      "attempts": 1,
+      "ok": true,
+      "elapsed_s": 17.999413875004393
+    },
+    {
+      "client": 22,
+      "mode": "play",
+      "bytes": 2573895,
+      "startup_s": 3.1745104170113336,
+      "modeled_stalls": 0,
+      "ok": true,
+      "elapsed_s": 10.375324208012898
+    },
+    {
+      "client": 23,
+      "mode": "download",
+      "bytes": 5773439,
+      "attempts": 1,
+      "ok": true,
+      "elapsed_s": 22.97390524999355
+    },
+    {
+      "client": 24,
+      "mode": "play",
+      "bytes": 2573895,
+      "startup_s": 3.2913981249876088,
+      "modeled_stalls": 0,
+      "ok": true,
+      "elapsed_s": 10.442710999996052
+    },
+    {
+      "client": 25,
+      "mode": "download",
+      "bytes": 5773439,
+      "attempts": 1,
+      "ok": true,
+      "elapsed_s": 14.40916362500866
+    },
+    {
+      "client": 26,
+      "mode": "play",
+      "bytes": 2573895,
+      "startup_s": 3.2687163340015104,
+      "modeled_stalls": 0,
+      "ok": true,
+      "elapsed_s": 10.593771583997295
+    },
+    {
+      "client": 27,
+      "mode": "download",
+      "bytes": 5773439,
+      "attempts": 1,
+      "ok": true,
+      "elapsed_s": 10.230861999996705
+    },
+    {
+      "client": 28,
+      "mode": "play",
+      "bytes": 2573895,
+      "startup_s": 3.0386960420000833,
+      "modeled_stalls": 0,
+      "ok": true,
+      "elapsed_s": 10.739240834009252
+    },
+    {
+      "client": 29,
+      "mode": "download",
+      "bytes": 5773439,
+      "attempts": 1,
+      "ok": true,
+      "elapsed_s": 23.370280125003774
+    },
+    {
+      "client": 30,
+      "mode": "play",
+      "bytes": 2573895,
+      "startup_s": 3.4138300829945365,
+      "modeled_stalls": 0,
+      "ok": true,
+      "elapsed_s": 10.491247416997794
+    },
+    {
+      "client": 31,
+      "mode": "download",
+      "bytes": 5773439,
+      "attempts": 1,
+      "ok": true,
+      "elapsed_s": 11.928985542006558
+    },
+    {
+      "client": 32,
+      "mode": "play",
+      "bytes": 2573895,
+      "startup_s": 3.4598835830111057,
+      "modeled_stalls": 0,
+      "ok": true,
+      "elapsed_s": 10.788977083007921
+    },
+    {
+      "client": 33,
+      "mode": "download",
+      "bytes": 5773439,
+      "attempts": 1,
+      "ok": true,
+      "elapsed_s": 11.995307334000245
+    },
+    {
+      "client": 34,
+      "mode": "play",
+      "bytes": 2573895,
+      "startup_s": 3.2299573750060517,
+      "modeled_stalls": 0,
+      "ok": true,
+      "elapsed_s": 10.855655583000043
+    },
+    {
+      "client": 35,
+      "mode": "download",
+      "bytes": 5773439,
+      "attempts": 1,
+      "ok": true,
+      "elapsed_s": 16.679131833996507
+    },
+    {
+      "client": 36,
+      "mode": "play",
+      "bytes": 2573895,
+      "startup_s": 3.3411514589970466,
+      "modeled_stalls": 0,
+      "ok": true,
+      "elapsed_s": 10.504836124993744
+    },
+    {
+      "client": 37,
+      "mode": "download",
+      "bytes": 5773439,
+      "attempts": 1,
+      "ok": true,
+      "elapsed_s": 14.30937933298992
+    },
+    {
+      "client": 38,
+      "mode": "play",
+      "bytes": 2573895,
+      "startup_s": 3.347795916997711,
+      "modeled_stalls": 0,
+      "ok": true,
+      "elapsed_s": 10.357958084001439
+    },
+    {
+      "client": 39,
+      "mode": "download",
+      "bytes": 5773439,
+      "attempts": 1,
+      "ok": true,
+      "elapsed_s": 21.703862249996746
+    },
+    {
+      "client": 40,
+      "mode": "play",
+      "bytes": 2573895,
+      "startup_s": 3.327469875002862,
+      "modeled_stalls": 0,
+      "ok": true,
+      "elapsed_s": 10.796153207993484
+    },
+    {
+      "client": 41,
+      "mode": "download",
+      "bytes": 5773439,
+      "attempts": 1,
+      "ok": true,
+      "elapsed_s": 17.998190667000017
+    },
+    {
+      "client": 42,
+      "mode": "play",
+      "bytes": 2573895,
+      "startup_s": 3.1791333750006743,
+      "modeled_stalls": 0,
+      "ok": true,
+      "elapsed_s": 10.713938207991305
+    },
+    {
+      "client": 43,
+      "mode": "download",
+      "bytes": 5773439,
+      "attempts": 1,
+      "ok": true,
+      "elapsed_s": 22.60097854200285
+    },
+    {
+      "client": 44,
+      "mode": "play",
+      "bytes": 2573895,
+      "startup_s": 3.3730487499997253,
+      "modeled_stalls": 0,
+      "ok": true,
+      "elapsed_s": 10.840262707992224
+    },
+    {
+      "client": 45,
+      "mode": "download",
+      "bytes": 5773439,
+      "attempts": 1,
+      "ok": true,
+      "elapsed_s": 10.10737033400801
+    },
+    {
+      "client": 46,
+      "mode": "play",
+      "bytes": 2573895,
+      "startup_s": 3.307527625001967,
+      "modeled_stalls": 0,
+      "ok": true,
+      "elapsed_s": 10.395779375001439
+    },
+    {
+      "client": 47,
+      "mode": "download",
+      "bytes": 5773439,
+      "attempts": 1,
+      "ok": true,
+      "elapsed_s": 6.130999000000884
+    },
+    {
+      "client": 48,
+      "mode": "play",
+      "bytes": 2573895,
+      "startup_s": 3.3987990419991547,
+      "modeled_stalls": 0,
+      "ok": true,
+      "elapsed_s": 10.810896375012817
+    },
+    {
+      "client": 49,
+      "mode": "download",
+      "bytes": 5773439,
+      "attempts": 1,
+      "ok": true,
+      "elapsed_s": 15.496800624998286
+    }
+  ]
+}

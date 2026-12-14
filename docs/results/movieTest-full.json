@@ -1,0 +1,19 @@
+{
+  "media": "media",
+  "capacity_mbps": 90,
+  "download_resume": {
+    "total_bytes": 730625911,
+    "resumed_bytes": 728528759,
+    "elapsed_s": 73.53911537499516,
+    "sha256_ok": true
+  },
+  "full_movie_playback": {
+    "decoded_before_stop": true,
+    "received_before_stop": 4194304,
+    "total_bytes": 269763700,
+    "startup_and_play_s": 19.755995957995765,
+    "resumed_bytes": 265569396,
+    "saved_sha256_ok": true
+  },
+  "resources_released": true
+}

@@ -1,0 +1,27 @@
+{
+  "media": "/tmp/rpc-movie-check/media",
+  "capacity_mbps": 90,
+  "download_resume": {
+    "total_bytes": 5773439,
+    "resumed_bytes": 3676287,
+    "elapsed_s": 0.38604262500302866,
+    "sha256_ok": true
+  },
+  "playback": {
+    "startup_s": 2.838226416002726,
+    "before_complete": true,
+    "received_bytes": 2573895,
+    "elapsed_s": 22.879819792011403,
+    "saved_sha256_ok": true
+  },
+  "mixed_load": {
+    "clients": 50,
+    "successful": 50,
+    "elapsed_s": 23.3733728750085,
+    "bytes": 208683350,
+    "modeled_stalls": 0,
+    "startup_median_s": 3.327469875002862,
+    "startup_max_s": 3.475486875002389
+  },
+  "resources_released": true
+}

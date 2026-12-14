@@ -183,3 +183,8 @@ cython_debug/
 generates/
 tests/data
 *.tmp
+
+# Local video inputs and prepared media
+/movies/
+/media/
+.DS_Store
